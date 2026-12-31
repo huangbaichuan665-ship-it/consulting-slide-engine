@@ -1,14 +1,24 @@
 # Consulting Slide Engine · Bill 的 SAP 咨询课件练习
 
-**SAP 研讨会结束了，复核人只想把表格里的“待确认”改成“已答复”。为什么点一下，选中的却是一整张图？**
+**开完 SAP 研讨会，怎么做出一份同事能接着改、数字也能解释清楚的课件？**
 
-这里有两个 Skill。第一个把几行提纲做成能改字、能移动步骤框的 PowerPoint。第二个对比两版稿子，告诉你先检查哪一页。你可以故意把表格变成图片，看看它能不能找出来。
+这里有三个 Skill。用几行提纲做出能移动的流程框和能改字的表格，用一份虚构练习记录画三张图，再比较两版课件，看哪些对象失去了编辑能力。
 
-[生成课件](skills/visual-deck/SKILL.md) · [复核可编辑性](skills/slide-editability-review/SKILL.md) · [虚构提纲](examples/workshop.html) · [非商业许可](LICENSE)
+[生成课件](skills/visual-deck/SKILL.md) · [选择图表与核对数字](skills/sap-bd-data-visualization/SKILL.md) · [复核可编辑性](skills/slide-editability-review/SKILL.md) · [非商业许可](LICENSE)
 
 **原作者 Bill**　仅供个人非商业学习、非商业教学和非商业研究。收费咨询、公司内部业务使用及转售等用途须事先取得 Bill 的书面授权。
 
-## 60 秒试一次
+## 图表练习 · 为什么 19 张记录只用 10 张算占比？
+
+SAP 顾问要说明还有哪些提问没核完。19 张练习卡里已经核完了 9 张，剩下 10 张。前两类原因占 8 张，应该用 8 除以 10。
+
+![虚构课堂练习的帕累托图，5 张缺说明，3 张待复核，2 张缺提问人，前两类累计占 80%。](examples/charts/pareto.svg)
+
+[60 秒生成三页可编辑 PPT](examples/charts/README.md) · [虚构记录](examples/charts/cards.json) · [瀑布图](examples/charts/waterfall.svg) · [箱线图](examples/charts/box.svg)
+
+## 课件练习 · 为什么表格点进去变成一张图？
+
+先用[虚构提纲](examples/workshop.html)生成两页课件，再故意把第二页表格换成图片。看看复核脚本能不能指出哪一页出了问题。
 
 下载并解压仓库，进入根目录。需要 Python 3.10 或更高版本。首次请在独立虚拟环境按 [requirements.txt](requirements.txt) 安装依赖。安装需要软件包来源，准备好后下面三条命令可以断网运行，无需 PowerPoint 或 SAP 账号。
 
@@ -43,8 +53,8 @@ python -B skills/slide-editability-review/scripts/slides.py first.pptx second.pp
 
 ## 公开范围和许可
 
-只支持受限的 HTML 片段，输出原生步骤框、连接线和小表格。未提供企业模板、项目素材、内部调优规则、复杂网页转换或自动排版验收。两页内容均为课堂虚构。代码使用 [python-pptx](https://github.com/scanny/python-pptx)、defusedxml 和 Pillow，第三方依赖依各自许可使用。未附带第三方 Skill。
+提纲练习支持受限的 HTML 片段，输出原生步骤框、连接线和小表格。图表练习接受指定格式的 JSON 或 CSV，输出可分别编辑的图形和文字，改数后须重新生成。全部内容为课堂虚构。未提供企业模板、项目素材、内部调优规则、复杂网页转换或自动排版验收。代码使用 [python-pptx](https://github.com/scanny/python-pptx)、defusedxml 和 Pillow，第三方依赖依各自许可使用。未附带第三方 Skill。
 
-**Bill · Source available for non-commercial use only.** Build two editable workshop slides, then detect a table replaced with a picture. Paid consulting, internal business use and resale require prior written permission.
+**Bill · Source available for non-commercial use only.** Build editable workshop slides, reconcile three charts against a fictional card log and detect a table replaced with a picture. Paid consulting, internal business use and resale require prior written permission.
 
 新 Skill、示例、测试及新增说明采用 [Bill 非商业使用许可](LICENSE)。既有发布检查工具与根目录的忽略规则沿用 [MIT 许可](scripts/LICENSE)。旧版已授予的 MIT 权利不变。可通过 [Issues](https://github.com/huangbaichuan665-ship-it/consulting-slide-engine/issues) 询问授权，请勿附上企业资料。本项目由 Bill 独立制作，与 SAP 或 Microsoft 没有隶属或背书关系。
