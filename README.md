@@ -2,11 +2,22 @@
 
 **开完 SAP 研讨会，怎么做出一份同事能接着改、数字也能解释清楚的课件？**
 
-这里有三个 Skill。用几行提纲做出能移动的流程框和能改字的表格，用一份虚构练习记录画三张图，再比较两版课件，看哪些对象失去了编辑能力。
+这里有五个 Skill。用虚构练习卡写三页汇报，把长标题改短，核对占比有没有算错。再动手做流程图、表格和图表，检查别人拿到课件后还能不能改。
 
-[生成课件](skills/visual-deck/SKILL.md) · [选择图表与核对数字](skills/sap-bd-data-visualization/SKILL.md) · [复核可编辑性](skills/slide-editability-review/SKILL.md) · [非商业许可](LICENSE)
+[汇报故事线](skills/sap-bd-storyline/SKILL.md) · [标题精简](skills/sap-bd-copy-fit/SKILL.md) · [生成课件](skills/visual-deck/SKILL.md) · [选择图表与核对数字](skills/sap-bd-data-visualization/SKILL.md) · [复核可编辑性](skills/slide-editability-review/SKILL.md) · [非商业许可](LICENSE)
 
 **原作者 Bill**　仅供个人非商业学习、非商业教学和非商业研究。收费咨询、公司内部业务使用及转售等用途须事先取得 Bill 的书面授权。
+
+## 汇报练习 · 两句标题一样长，为什么只能留一句？
+
+“全部19张卡中，前两类有8张，占80%”看起来挺顺。可把分母换成 19，8 张只占约 42.1%。顾问把标题改短时，最不能省的是“10张待核卡”这几个字。
+
+![从三页汇报查到两句标题的分母](examples/headlines/lesson.svg)
+
+1. [sap-bd-storyline · 汇报故事线](skills/sap-bd-storyline/SKILL.md)　把同一份记录写成三页讲稿。每页都有听众的问题、可查的卡号和下一步要确认的事。
+2. [sap-bd-copy-fit · 标题精简](skills/sap-bd-copy-fit/SKILL.md)　压缩套话，保留分母、单位和限定条件。再试着调换两个小组的用时，看看能否查出来。
+
+[一分钟跑完练习，看看 Bill 怎样复核标题](examples/headlines/README.md) · [查看模拟错稿](examples/headlines/wrong.json)。这两个脚本只用 Python 标准库。文字检查通过后，仍需在实际页面查看换行和字号。
 
 ## 图表练习 · 为什么 19 张记录只用 10 张算占比？
 
@@ -55,6 +66,6 @@ python -B skills/slide-editability-review/scripts/slides.py first.pptx second.pp
 
 提纲练习支持受限的 HTML 片段，输出原生步骤框、连接线和小表格。图表练习接受指定格式的 JSON 或 CSV，输出可分别编辑的图形和文字，改数后须重新生成。全部内容为课堂虚构。未提供企业模板、项目素材、内部调优规则、复杂网页转换或自动排版验收。代码使用 [python-pptx](https://github.com/scanny/python-pptx)、defusedxml 和 Pillow，第三方依赖依各自许可使用。未附带第三方 Skill。
 
-**Bill · Source available for non-commercial use only.** Build editable workshop slides, reconcile three charts against a fictional card log and detect a table replaced with a picture. Paid consulting, internal business use and resale require prior written permission.
+**Bill · Source available for non-commercial use only.** Plan an evidence-based briefing, shorten headlines, build editable workshop slides, check three charts against a fictional card log and detect a table replaced with a picture. Paid consulting, internal business use and resale require prior written permission.
 
 新 Skill、示例、测试及新增说明采用 [Bill 非商业使用许可](LICENSE)。既有发布检查工具与根目录的忽略规则沿用 [MIT 许可](scripts/LICENSE)。旧版已授予的 MIT 权利不变。可通过 [Issues](https://github.com/huangbaichuan665-ship-it/consulting-slide-engine/issues) 询问授权，请勿附上企业资料。本项目由 Bill 独立制作，与 SAP 或 Microsoft 没有隶属或背书关系。

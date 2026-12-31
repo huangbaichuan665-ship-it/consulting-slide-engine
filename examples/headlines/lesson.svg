@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="510" viewBox="0 0 1060 510" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+  <title>三页汇报与一次标题复核，前两类占的是十张待核卡的百分之八十</title>
+  <rect width="1060" height="510" rx="15" fill="#F3F7F6"/>
+  <rect width="1060" height="98" rx="15" fill="#123549"/>
+  <rect y="78" width="1060" height="20" fill="#123549"/>
+  <text x="34" y="34" fill="#9CE5D0" font-size="16" font-weight="bold">SAP 顾问课堂　 /　虚构练习</text>
+  <text x="34" y="75" fill="#FFFFFF" font-size="29" font-weight="bold">标题写了 80%，听众能看出分母吗？</text>
+  <text x="1022" y="70" text-anchor="end" font-size="17" fill="#D7ECEA">Bill　/　非商业学习、教学与研究</text>
+  <text x="36" y="133" font-size="16" fill="#47616F">听众会问</text><text x="304" y="133" font-size="16" fill="#47616F">一页讲清一句话</text><text x="874" y="133" font-size="16" fill="#47616F">回查哪张图</text>
+  <rect x="24" y="204" width="1012" height="58" rx="8" fill="#D2EFE6"/>
+  <text x="36" y="179" font-weight="bold" font-size="20" fill="#103A49">01　期末还剩多少？</text>
+  <text x="304" y="179" font-size="20" fill="#103A49">期初 12 张，新收 7 张，已核 9 张，期末待核 10 张</text>
+  <text x="874" y="179" font-size="20" fill="#103A49">瀑布图</text>
+  <text x="36" y="240" fill="#055F55" font-weight="bold" font-size="20">02　先核对哪些原因？</text>
+  <text x="304" y="240" fill="#055F55" font-weight="bold" font-size="20">10 张待核卡中，前两类有 8 张，占 80%</text>
+  <text x="874" y="240" fill="#055F55" font-size="20">帕累托图</text>
+  <text x="36" y="302" font-weight="bold" font-size="20" fill="#103A49">03　已核卡用了多久？</text>
+  <text x="304" y="302" font-size="20" fill="#103A49">仅看已核 9 张，用时中位数为乙组 6 分钟、甲组 4 分钟</text>
+  <text x="874" y="302" font-size="20" fill="#103A49">箱线图</text>
+  <path d="M36 328 H1024" stroke="#C3D7D9"/>
+  <rect x="30" y="348" width="207" height="119" rx="11" fill="#123549"/>
+  <text x="133" y="403" text-anchor="middle" font-size="36" font-weight="bold" fill="#A5E8D8">8 / 10</text>
+  <text x="133" y="440" text-anchor="middle" font-size="16" fill="#FFFFFF">缺说明5张 + 待复核3张</text>
+  <text x="266" y="372" font-size="18" fill="#506873">把第二页缩到 19 个字符时，挑哪一句？</text>
+  <text x="266" y="414" font-size="20" font-weight="bold" fill="#9B3E1F">退回</text>
+  <text x="345" y="414" font-size="20" fill="#653521">全部19张卡中，前两类有8张，占80%</text>
+  <text x="811" y="414" font-size="18" fill="#9B3E1F">把已核卡也算进去了</text>
+  <text x="266" y="457" font-size="20" font-weight="bold" fill="#056B60">保留</text>
+  <text x="345" y="457" font-size="20" fill="#075A53">10张待核卡中，前两类有8张，占80%</text>
+  <text x="811" y="457" font-size="18" fill="#056B60">分母仍是 10 张待核卡</text>
+</svg>
