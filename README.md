@@ -1,52 +1,50 @@
-# Consulting Slide & Blueprint Engine (`consulting-slide-engine`)
+# Consulting Slide Engine · Bill 的 SAP 咨询课件练习
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab.svg)](https://www.python.org/)
-[![Native Editable](https://img.shields.io/badge/Output-Native_Editable_PPTX_%2F_DOCX-0f766e.svg)](#architecture--pipeline)
+**SAP 研讨会结束了，复核人只想把表格里的“待确认”改成“已答复”。为什么点一下，选中的却是一整张图？**
 
-**A deterministic pipeline for turning structured business analysis into 100% native-editable consulting slides, blueprints, and data charts—with automated layout and editability gates.**  
-**面向企业架构与管理咨询场景的结构化演示稿与蓝图编译引擎：拒绝“整页死图”，输出 100% 原生可编辑的 PPTX / Word / 图表，并内置版式与可编辑性门禁。**
+这里有两个 Skill。第一个把几行提纲做成能改字、能移动步骤框的 PowerPoint。第二个对比两版稿子，告诉你先检查哪一页。你可以故意把表格变成图片，看看它能不能找出来。
 
----
+[生成课件](skills/visual-deck/SKILL.md) · [复核可编辑性](skills/slide-editability-review/SKILL.md) · [虚构提纲](examples/workshop.html) · [非商业许可](LICENSE)
 
-## Core Design Philosophy / 核心设计理念
+**原作者 Bill**　仅供个人非商业学习、非商业教学和非商业研究。收费咨询、公司内部业务使用及转售等用途须事先取得 Bill 的书面授权。
 
-1. **Native Editable First (原生可编辑优先)**  
-   AI-generated full-bleed slide images look flashy in demos but are unusable in real enterprise delivery where stakeholders revise numbers and wording at 11 PM. Every shape, connector, table, and chart compiled by this engine remains natively editable in PowerPoint / Word.
-2. **Source Traceability & Fact States (来源可追溯与待确认显式化)**  
-   Every claim, KPI, and process step preserves its source reference or explicit `[TBD]` state across storyline planning, copy-fitting, and final rendering—preventing silent fabrication during slide polishing.
-3. **Neutral Open-Source Visual Theme (中立开源极简主题)**  
-   Ships with a clean, vendor-neutral *Clean Slate* typography and color token specification—free from any proprietary consulting-firm templates or brand assets.
+## 60 秒试一次
 
----
+下载并解压仓库，进入根目录。需要 Python 3.10 或更高版本。首次请在独立虚拟环境按 [requirements.txt](requirements.txt) 安装依赖。安装需要软件包来源，准备好后下面三条命令可以断网运行，无需 PowerPoint 或 SAP 账号。
 
-## Architecture & Pipeline / 模块流水线（逐步开源中）
-
-```text
-Raw Notes / CSV Data
-   │
-   ▼
-[1. Storyline Planner]       -> Traceable slide-by-slide thesis, evidence & structure JSON
-   │
-   ▼
-[2. Design Brief & Copy-Fit] -> Slot capacity fitting, relationship mapping & orphan-word control
-   │
-   ▼
-[3. Native Deck Compiler]    -> Controlled HTML/JSON spec -> Native editable PPTX & data charts
-   │
-   ▼
-[4. Editability & Visual Gate] -> Before/after native-object diff, boundary overflow & chart audit
+```bash
+python -B skills/visual-deck/scripts/build.py examples/workshop.html first.pptx
+python -B examples/make_revision.py first.pptx second.pptx
+python -B skills/slide-editability-review/scripts/slides.py first.pptx second.pptx
 ```
 
-### Planned Modules / 开源路线图
+| 打开哪里 | 试着做什么 | 应该看到什么 |
+| --- | --- | --- |
+| first.pptx 第 1 页 | 移动中间的复核步骤 | 3 个独立框，2 条连接线的两端都有绑定 |
+| first.pptx 第 2 页 | 把最后一格 Open 改成 Answered | 表格里能单独改一个单元格 |
+| second.pptx 第 2 页 | 再点同一格 | 这次选中的是一张图片 |
+| 命令行的 review | 看标出的页码和原因 | 只提醒第 2 页，表格从 1 到 0，图片从 0 到 1 |
 
-- `01-storyline-planner`: Source-backed slide decomposition (`storyboard.json` + bilingual outline).
-- `02-copy-fit-and-brief`: Visual component selection and text-slot fitting without dropping caveats.
-- `03-native-pptx-compiler`: Deterministic compilation of cards, swimlanes, waterfalls, Pareto, and comparison charts into native Office Open XML objects.
-- `04-editability-gate`: Automated regression audit comparing two `.pptx` revisions to detect accidental rasterization, lost connectors, or reduced editable text objects.
+第二条命令专门制造这个问题。第三条预期返回 **1**，表示有项目要复核。把两个参数都换成 first.pptx 应返回 0。返回 2 则要检查输入。重复练习请换新文件名。运行 `python -B -m unittest discover -s tests -v` 可复查示例。
 
----
+## Bill 的思路
 
-## License & Disclaimer / 许可与声明
+做 SAP 咨询课件时，我会先想下一位接手的人要做什么。他要移动一个步骤，框和箭头就得连着。他要给问题改状态，就应该能点进那一个格子。验收时我会请他亲手改一次。
 
-Released under the [MIT License](./LICENSE). Built with vendor-neutral styling tokens and synthetic business datasets for open-source community use.
+同样追求可编辑输出的 [ppt-html-skill](https://github.com/positer/ppt-html-skill/blob/19e6e0c5e7234b16fdd5409d58ccb9378f55579d/SKILL.md) 支持更广的 HTML 制稿和反向转换。这里集中练两种常见页面，另附一份故意做坏的版本。你能对照前后两份文件，学会用对象变化定位问题。对象数量一样也可能有问题，最后仍要打开文件操作。
+
+## 可以直接问助手
+
+把相应 Skill 文件夹、脚本和许可一起保留，在支持 Agent Skills 的助手中加载。在线助手对输入的处理取决于服务方，请只用虚构材料。
+
+- “把起草、复核、记录答复画成三个能移动的框。先给我看提纲。”
+- “把练习里的问题、负责人和状态做成一张表。还没定的地方写待确认。”
+- “比较两版课件，指出哪一页可能把表格换成图片，告诉我怎么验证。”
+
+## 公开范围和许可
+
+只支持受限的 HTML 片段，输出原生步骤框、连接线和小表格。未提供企业模板、项目素材、内部调优规则、复杂网页转换或自动排版验收。两页内容均为课堂虚构。代码使用 [python-pptx](https://github.com/scanny/python-pptx)、defusedxml 和 Pillow，第三方依赖依各自许可使用。未附带第三方 Skill。
+
+**Bill · Source available for non-commercial use only.** Build two editable workshop slides, then detect a table replaced with a picture. Paid consulting, internal business use and resale require prior written permission.
+
+新 Skill、示例、测试及新增说明采用 [Bill 非商业使用许可](LICENSE)。既有发布检查工具与根目录的忽略规则沿用 [MIT 许可](scripts/LICENSE)。旧版已授予的 MIT 权利不变。可通过 [Issues](https://github.com/huangbaichuan665-ship-it/consulting-slide-engine/issues) 询问授权，请勿附上企业资料。本项目由 Bill 独立制作，与 SAP 或 Microsoft 没有隶属或背书关系。
